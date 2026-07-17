@@ -6,6 +6,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 RUN echo 'deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main' >> /etc/apt/sources.list
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections && \
     apt-get update \
     && apt-get install -y google-chrome-stable --no-install-recommends --allow-downgrades  \
     fonts-ipafont-gothic  \
@@ -14,4 +15,5 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     fonts-kacst  \
     fonts-freefont-ttf \
     ttf-mscorefonts-installer \
-    fontconfig 
+    fontconfig  \
+    && ! ls /var/lib/update-notifier/package-data-downloads/*.failed 2>/dev/null
